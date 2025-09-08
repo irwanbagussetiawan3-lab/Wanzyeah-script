@@ -1,0 +1,124 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Wanzyeah",
+    LoadingTitle = "MT SOLO LEVELING",
+    LoadingSubtitle = "By: Wanzyeah",
+    Theme = "Default",
+    ToggleUIKeybind = "K",
+})
+
+local PlayerTab = Window:CreateTab("Player", 4483362458)
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- 📌 Helper function
+local function teleportTo(part)
+    local char = player.Character
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    if hrp and part then
+        pcall(function()
+            hrp.CFrame = part.CFrame + Vector3.new(0, 3, 0)
+        end)
+        print("[MT SOLO LEVELING] Teleport ke:", part.Name)
+    else
+        warn("[MT SOLO LEVELING] Part tidak ditemukan di Workspace.Checkpoints")
+    end
+end
+
+-- =========================
+-- 🎮 MANUAL BUTTON TELEPORT
+-- =========================
+
+PlayerTab:CreateButton({
+    Name = "Teleport ke Checkpoint1",
+    Callback = function()
+        teleportTo(game:GetService("Workspace").Checkpoints:FindFirstChild("Checkpoint1"))
+    end,
+})
+
+PlayerTab:CreateButton({
+    Name = "Teleport ke Checkpoint2 (→ CP10)",
+    Callback = function()
+        teleportTo(game:GetService("Workspace").Checkpoints:FindFirstChild("Checkpoint10"))
+    end,
+})
+
+PlayerTab:CreateButton({
+    Name = "Teleport ke Checkpoint3 (→ CP2)",
+    Callback = function()
+        teleportTo(game:GetService("Workspace").Checkpoints:FindFirstChild("Checkpoint2"))
+    end,
+})
+
+PlayerTab:CreateButton({
+    Name = "Teleport ke Checkpoint4 (→ CP3)",
+    Callback = function()
+        teleportTo(game:GetService("Workspace").Checkpoints:FindFirstChild("Checkpoint3"))
+    end,
+})
+
+PlayerTab:CreateButton({
+    Name = "Teleport ke Checkpoint5 (→ CP4)",
+    Callback = function()
+        teleportTo(game:GetService("Workspace").Checkpoints:FindFirstChild("Checkpoint4"))
+    end,
+})
+
+PlayerTab:CreateButton({
+    Name = "Teleport ke Checkpoint6 (→ CP5)",
+    Callback = function()
+        teleportTo(game:GetService("Workspace").Checkpoints:FindFirstChild("Checkpoint5"))
+    end,
+})
+
+PlayerTab:CreateButton({
+    Name = "Teleport ke Checkpoint7 (→ CP6)",
+    Callback = function()
+        teleportTo(game:GetService("Workspace").Checkpoints:FindFirstChild("Checkpoint6"))
+    end,
+})
+
+PlayerTab:CreateButton({
+    Name = "Teleport ke Checkpoint8 (→ CP7)",
+    Callback = function()
+        teleportTo(game:GetService("Workspace").Checkpoints:FindFirstChild("Checkpoint7"))
+    end,
+})
+
+PlayerTab:CreateButton({
+    Name = "Teleport ke Checkpoint9 (→ CP8)",
+    Callback = function()
+        teleportTo(game:GetService("Workspace").Checkpoints:FindFirstChild("Checkpoint8"))
+    end,
+})
+
+PlayerTab:CreateButton({
+    Name = "Teleport ke Checkpoint10 (→ CP9)",
+    Callback = function()
+        teleportTo(game:GetService("Workspace").Checkpoints:FindFirstChild("Checkpoint9"))
+    end,
+})
+
+-- 🏁 Tombol Teleport ke FinishPart + BreakJoints
+PlayerTab:CreateButton({
+    Name = "Teleport ke FinishPart (Mati setelah sampai)",
+    Callback = function()
+        local finish = game:GetService("Workspace"):FindFirstChild("FinishPart")
+        local char = player.Character
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+
+        if hrp and finish then
+            hrp.CFrame = finish.CFrame + Vector3.new(0, 3, 0)
+            print("[MT SOLO LEVELING] Teleport ke FinishPart")
+            task.wait(2)
+            if char and char.Parent then
+                char:BreakJoints()
+                print("[MT SOLO LEVELING] Karakter mati otomatis setelah FinishPart")
+            end
+        else
+            warn("[MT SOLO LEVELING] FinishPart tidak ditemukan di Workspace")
+        end
+    end,
+})
